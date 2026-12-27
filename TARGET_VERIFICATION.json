@@ -1,0 +1,333 @@
+{
+  "sprint": "cash_sprint_16",
+  "verifiedAtUtc": "2026-12-27T09:10:00Z",
+  "screeningWindowUtc": {
+    "start": "2026-12-29T00:00:00Z",
+    "end": "2027-03-31T23:59:59Z"
+  },
+  "thresholds": {
+    "cashHackathonMinUsd": 5000,
+    "mandatorySpendUsd": 0,
+    "paidApiKeysAllowed": false,
+    "creditCardRequiredAllowed": false,
+    "mainnetGasRequiredAllowed": false,
+    "studentOnlyAllowed": false,
+    "physicalAttendanceAllowed": false,
+    "chinaPrcEligibleRequired": true,
+    "preferOpenForImmediateSubmissionToday": true
+  },
+  "strictExclusionsEnforced": [
+    "Fly.io Hack-mas",
+    "Open Agentic Web Challenge",
+    "Stellar Hacks Full Orbit",
+    "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
+    "Twilio Voice AI Hackathon",
+    "BNB Privacy Hackathon (all 7 zero-spend tracks completed)",
+    "2026 Bittensor Global Hackathon",
+    "HackerEarth ContextCon",
+    "VisionPsy Hackathon (DoraHacks 2527, SightGuard already built)"
+  ],
+  "selectedTarget": {
+    "rank": 1,
+    "platform": "Devpost",
+    "hackathonId": 32230,
+    "hackathonName": "HackTheFashion Global'26",
+    "sponsorTechnology": "Clothsy AI / FabricVTON Virtual Try-On API & Official clothsy-ai@0.1.1 TypeScript SDK",
+    "organizerProfileOnDevpost": "AI SKILLS LAB KIET",
+    "url": "https://hackthefashion-global-26.devpost.com/",
+    "rulesUrl": "https://hackthefashion-global-26.devpost.com/rules",
+    "startSubmissionUrl": "https://hackthefashion-global-26.devpost.com/challenges/start_a_submission",
+    "openForImmediateSubmissionToday": true,
+    "openState": "open",
+    "inviteOnly": false,
+    "prizePoolUsd": 5000,
+    "prizeType": "100% Cash (3 cash prizes, 0 non-cash-only tiers)",
+    "prizeBreakdown": {
+      "winner": "$2,500 USD cash + swags & perks",
+      "firstRunnerUp": "$2,000 USD cash + swags & perks",
+      "secondRunnerUp": "$500 USD cash + swags & perks",
+      "devpostApiPrizesCounts": {
+        "cash": 3,
+        "other": 0
+      }
+    },
+    "timeline": {
+      "devpostApiSubmissionPeriod": "Dec 08, 2026 - Jan 21, 2027",
+      "devpostApiTimeLeftSnapshot": "26 days left (as of 2026-12-27T09:08Z)",
+      "noteOnEarlierRulesDate": "Original rules listed Dec 31, 2026 23:45 UTC before extension to Jan 21, 2027 on live Devpost API; submitting immediately (today, Dec 27-31, 2026) satisfies both dates cleanly."
+    },
+    "competitorSnapshot": {
+      "registrationsCount": 871,
+      "evNote": "Only 871 Devpost registrations (vs 2,619-9,703 on major Devpost events) competing for $5,000 pure cash across 3 cash prizes; typically ~5-10% (~45-85) convert to complete working submissions."
+    },
+    "eligibilityVerified": {
+      "globalEligible": true,
+      "chinaPrc18PlusEligible": true,
+      "onlineOnlyEligible": true,
+      "studentStatusRequired": false,
+      "mandatorySpendUsd": 0,
+      "paidApiKeysRequired": false,
+      "creditCardRequired": false,
+      "devpostApiFilterVerified": "Returned by https://devpost.com/api/hackathons?open_to[]=public&status[]=open&challenge_type[]=online&order_by=prize-amount (NOT restricted to open_to[]=students)",
+      "verbatimEligibilityEvidence": [
+        "Official Rules (hackthefashion-global-26.devpost.com/rules): Open to individuals who have reached the age of majority where they live, teams of such individuals, and legally existing organizations. Not open to residents of or organizations based in countries or regions prohibited by law or under comprehensive U.S. sanctions (China/PRC is NOT excluded).",
+        "Clothsy AI Official Pricing (https://clothsyai.fabricvton.com/pricing): Basic Plan $0 free — 'No card needed to start', '15 try-ons a month on Basic', 'No surprise charges'.",
+        "Clothsy AI Official Quickstart (https://clothsyai.fabricvton.com/docs/api/quickstart): 'Sign in to the Clothsy AI platform with Google. Open Developer API and click Create API key. New accounts start with 20 free credits... Uploading is free: no credit is used. An uploaded image can be used by your account for 24 hours, in as many try-ons as you like... Failed try-ons are refunded automatically.'"
+      ]
+    },
+    "tracks": [
+      "Try-On Commerce (product-page virtual try-on, shoppable lookbooks, fit and size guidance to cut returns)",
+      "Styling & Wardrobe (agentic outfit planners, digital capsule wardrobes, wear-what-you-own utilities)",
+      "Fashion for Everyone (inclusive sizing, adaptive clothing, resale, sustainability, rental)"
+    ],
+    "requiredDeliverables": [
+      "Working web/mobile application integrating the Clothsy AI virtual try-on API beyond a trivial single-call wrapper",
+      "Explicit shopper photo consent & privacy handling",
+      "Public code repository with source code, setup/run instructions, and tests",
+      "Text description detailing features, track alignment, and value proposition",
+      "1-to-3 minute public demo video (YouTube/Vimeo) showing end-to-end functionality"
+    ],
+    "selectedProjectName": "FitProof — Return-Proof Virtual Fitting Room, Multi-Garment Capsule Stylist & Consent-Audited Commerce Engine powered by Clothsy AI"
+  },
+  "runnerUpForFutureSprint": {
+    "platform": "Taikai",
+    "hackathonName": "Elysium Precompiles Hackathon",
+    "organizer": "Kinetiq",
+    "url": "https://taikai.network/kinetiq/hackathons/ElysiumPrecompilesHackathon",
+    "prizePoolUsd": 100000,
+    "participants": 573,
+    "openForImmediateSubmissionToday": false,
+    "reasonNotSelectedToday": "Registration-only phase right now (isCurrent: Registration). Building & submission window does not open until 2027-01-21T05:00:00Z (closes 2027-02-05T05:00:00Z). Strongly prefer already-open submission targets today; prime candidate for a post-Jan-21 sprint."
+  },
+  "platformScreeningSummary": {
+    "devpost": {
+      "endpointChecked": "https://devpost.com/api/hackathons?status[]=open&challenge_type[]=online&order_by=prize-amount (pages 1-3) + open_to[]=public filter + status[]=upcoming (page 1) + Official Rules verification",
+      "candidatesEvaluated": [
+        {
+          "id": 32230,
+          "title": "HackTheFashion Global'26",
+          "url": "https://hackthefashion-global-26.devpost.com/",
+          "prizeDisplay": "$5,000 USD (3 cash prizes, 0 other)",
+          "dates": "Dec 08, 2026 - Jan 21, 2027",
+          "registrations": 871,
+          "openToday": true,
+          "status": "SELECTED_RANK_1",
+          "reason": "ONLY unsubmitted, non-student, China/PRC-eligible, zero-spend, >=$5,000 pure-cash online hackathon OPEN FOR IMMEDIATE SUBMISSION TODAY across all 6 screened platforms."
+        },
+        {
+          "id": 32197,
+          "title": "Nebius AI Builder Hackathon",
+          "url": "https://nebiusaibuilderhackathon.devpost.com/",
+          "prizeDisplay": "$50,000 USD ($20k/$15k/$10k/$5k NVIDIA)",
+          "dates": "Dec 18, 2026 - Mar 11, 2027",
+          "registrations": 2619,
+          "openToday": true,
+          "status": "ELIMINATED",
+          "reason": "DISQUALIFIED on geographic eligibility: Official Rules use an explicit Eligible Countries allowlist (Argentina, Australia, EU, UK, US, India, Japan, Singapore, Taiwan, etc.) and state 'any country not explicitly listed as an Eligible Country is excluded'. China/PRC is NOT on the Eligible Countries list."
+        },
+        {
+          "id": 31886,
+          "title": "Build with AI - PICO Space Program",
+          "url": "https://pico-space-program.devpost.com/",
+          "prizeDisplay": "$66,000 USD",
+          "dates": "Nov 18, 2026 - Feb 01, 2027",
+          "registrations": 2169,
+          "openToday": true,
+          "status": "ELIMINATED",
+          "reason": "DISQUALIFIED on geographic eligibility: Official Rules restrict global Devpost track to US, Canada (excl. Quebec), EU/EEA, UK, Switzerland, Turkey, Balkans, Ukraine; mainland China residents are excluded."
+        },
+        {
+          "id": 32071,
+          "title": "AWS Partnerships re:Imagined - Agents and Automations Hackathon",
+          "url": "https://awspartnerautomation.devpost.com/",
+          "prizeDisplay": "$40,000 USD",
+          "dates": "Nov 18, 2026 - Jan 20, 2027",
+          "registrations": 239,
+          "openToday": true,
+          "status": "ELIMINATED",
+          "reason": "invite_only: true — restricted to authorized AWS Partner Network (APN) member employees."
+        },
+        {
+          "id": 32319,
+          "title": "ForgeHacks December 2026",
+          "url": "https://forgehacks-december-2026.devpost.com/",
+          "prizeDisplay": "$33,001",
+          "dates": "Dec 20 - 27, 2026",
+          "registrations": 2561,
+          "openToday": true,
+          "status": "ELIMINATED",
+          "reason": "Closes 2026-12-27 (~8 hours left, outside 2026-12-29..2027-03-31 window) and primarily non-cash sponsor vouchers."
+        },
+        {
+          "id": 31893,
+          "title": "Twilio Voice AI Hackathon",
+          "url": "https://twilio.devpost.com/",
+          "prizeDisplay": "$30,000 USD",
+          "dates": "Dec 01, 2026 - Jan 25, 2027",
+          "registrations": 8697,
+          "openToday": true,
+          "status": "EXCLUDED",
+          "reason": "Strict exclusion — already submitted in prior sprint."
+        },
+        {
+          "id": 32395,
+          "title": "checkpoint x lineage — unfinished business",
+          "url": "https://checkpoint-x-lineage.devpost.com/",
+          "prizeDisplay": "$25,563",
+          "dates": "Dec 21 - 27, 2026",
+          "registrations": 197,
+          "openToday": true,
+          "status": "ELIMINATED",
+          "reason": "Closes 2026-12-27 (~3 hours left, outside window) and youth/voucher prizes."
+        },
+        {
+          "id": 31571,
+          "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
+          "url": "https://cloud9.devpost.com/",
+          "prizeDisplay": "$25,000 USD",
+          "dates": "Nov 17, 2026 - Jan 12, 2027",
+          "registrations": 6144,
+          "openToday": true,
+          "status": "EXCLUDED",
+          "reason": "Strict exclusion — already submitted in prior sprint."
+        },
+        {
+          "id": 32231,
+          "title": "Zyrelyx Global AI Hackathon",
+          "url": "https://zyrelyx-global-ai-hackathon.devpost.com/",
+          "prizeDisplay": "$15,000 USD",
+          "dates": "Dec 01 - 31, 2026",
+          "registrations": 1520,
+          "openToday": true,
+          "status": "ELIMINATED",
+          "reason": "DISQUALIFIED — Students only (companies and non-student professionals excluded)."
+        },
+        {
+          "id": 32026,
+          "title": "Open Agentic Web Challenge",
+          "url": "https://cognizant-agenticweb.devpost.com/",
+          "prizeDisplay": "$10,000 USD",
+          "dates": "Nov 11, 2026 - Jan 11, 2027",
+          "registrations": 9703,
+          "openToday": true,
+          "status": "EXCLUDED",
+          "reason": "Strict exclusion — already submitted in prior sprint."
+        },
+        {
+          "id": 32308,
+          "title": "FrostByte (Upcoming)",
+          "url": "https://frost-byte.devpost.com/",
+          "prizeDisplay": "$98,382",
+          "dates": "Jan 02 - 17, 2027",
+          "registrations": 187,
+          "openToday": false,
+          "status": "ELIMINATED",
+          "reason": "Upcoming (not open today), middle/high school students only, non-cash vouchers."
+        },
+        {
+          "id": 32455,
+          "title": "Neighborhood Hacks: Accessibility Challenge 2027 (Upcoming)",
+          "url": "https://neighborhood-hacks-access-27.devpost.com/",
+          "prizeDisplay": "$67,391",
+          "dates": "Jan 15 - 19, 2027",
+          "registrations": 52,
+          "openToday": false,
+          "status": "ELIMINATED",
+          "reason": "Upcoming (not open today), students only, non-cash vouchers."
+        },
+        {
+          "id": 32419,
+          "title": "MACHINE AGE (Upcoming)",
+          "url": "https://machineage.devpost.com/",
+          "prizeDisplay": "$10,000 USD",
+          "dates": "Jan 01 - Mar 31, 2027",
+          "registrations": 426,
+          "openToday": false,
+          "status": "ELIMINATED",
+          "reason": "Upcoming (not open today) AND Students only."
+        },
+        {
+          "id": 32420,
+          "title": "HackTitan (Upcoming)",
+          "url": "https://hacktitan.devpost.com/",
+          "prizeDisplay": "$10,000 USD",
+          "dates": "Feb 02 - 04, 2027",
+          "registrations": 360,
+          "openToday": false,
+          "status": "ELIMINATED",
+          "reason": "Upcoming (not open today) AND Students only."
+        },
+        {
+          "id": 32421,
+          "title": "AI for Human Impact (Upcoming)",
+          "url": "https://aiforhumanimpact.devpost.com/",
+          "prizeDisplay": "$10,200 USD",
+          "dates": "Feb 06 - 13, 2027",
+          "registrations": 191,
+          "openToday": false,
+          "status": "ELIMINATED",
+          "reason": "Upcoming (not open today) AND High School students ages 13-19 only."
+        },
+        {
+          "id": 32422,
+          "title": "Build Beyond Hackathon (Upcoming)",
+          "url": "https://build-beyond.devpost.com/",
+          "prizeDisplay": "$5,000 USD",
+          "dates": "Mar 01 - 15, 2027",
+          "registrations": 232,
+          "openToday": false,
+          "status": "ELIMINATED",
+          "reason": "Upcoming (opens Mar 1, 2027) and student-restricted."
+        }
+      ]
+    },
+    "taikai": {
+      "endpointChecked": "https://taikai.network/hackathons (__NEXT_DATA__) + individual challenge pages",
+      "candidatesEvaluated": [
+        {
+          "title": "Elysium Precompiles Hackathon",
+          "url": "https://taikai.network/kinetiq/hackathons/ElysiumPrecompilesHackathon",
+          "prizeDisplay": "$100,000 USD (cash + KNTQ tokens)",
+          "dates": "Registration Dec 15, 2026 - Jan 21, 2027; Building Jan 21 - Feb 4, 2027 ET",
+          "participants": 573,
+          "openToday": false,
+          "status": "RUNNER_UP_FUTURE_WINDOW",
+          "reason": "Strongest future-opening candidate (global/OFAC-only restrictions, online, zero mainnet gas via testnet), but Building/Submission phase is NOT open today (opens 2027-01-21T05:00:00Z)."
+        },
+        {
+          "title": "Build for the Future Hackathon 2026 / Ctrl Shift 2026 / Hackanation 2026",
+          "url": "https://taikai.network/hackathons",
+          "prizeDisplay": "EUR 17,500 / $15,000 / $6,000",
+          "openToday": false,
+          "status": "ELIMINATED",
+          "reason": "All already concluded earlier in 2026 (verified from __NEXT_DATA__ step timestamps)."
+        }
+      ]
+    },
+    "akindo": {
+      "endpointChecked": "https://api.akindo.io/public/hackathons + https://api.akindo.io/public/wave-hacks (all 8 pages / 74 wave-hacks + 59 detail endpoints)",
+      "qualifyingOpenToday": 0,
+      "summary": "Zero open public hackathons >= $1,000 closing >= 2026-12-27; all 74 WaveHacks (including Aleo $50k, Privara $20k, Midnight $12.5k, SoSoValue $10k, Mezo $7k) currently report activeWave: null and depleted deposit balances as of 2026-12-27."
+    },
+    "lablab_ai": {
+      "endpointChecked": "https://lablab.ai/event + https://lablab.ai/ai-hackathons",
+      "qualifyingOpenToday": 0,
+      "summary": "No active or upcoming hackathons dated >= 2026-12-27 listed in live HTML/RSC payload (listed events are 2024-2025 archived hackathons)."
+    },
+    "devfolio": {
+      "endpointChecked": "https://api.devfolio.co/api/search/hackathons (ongoing + application_open, 34 hits) + /api/hackathons/{slug}",
+      "qualifyingOpenToday": 0,
+      "summary": "Only 4 online hackathons in application_open (uec-buildfest, skyvex, medtech-innovators-challenge, hack-mas); all are campus/student/unpriced events with no verified >=$5,000 USD cash pool."
+    },
+    "encode_club": {
+      "endpointChecked": "https://www.encodeclub.com/programmes + live search",
+      "qualifyingOpenToday": 0,
+      "summary": "No open Dec 2026 - Mar 2027 online cash hackathons >= $5,000 active today (Commit To Change ran Jan 2026; Solana Hackathon closed Nov 8, 2026; Encode London ran Oct 23-25, 2026)."
+    },
+    "superteam_earn_and_dorahacks_cross_check": {
+      "endpointChecked": "https://earn.superteam.fun/api/listings/?take=40 + https://dorahacks.io/hackathon/feed.xml",
+      "qualifyingOpenToday": 0,
+      "summary": "Superteam Earn MultiHopper ($5k-$50k USDC) disqualified by hard $100,000 mainnet production volume gate ('Devnet volume does not count'); remaining Superteam listings are <=$1,000 social/creator bounties. DoraHacks VisionPsy (2527) and Stellar Hacks (2507) are excluded (already built/submitted); Bytex (2516) is $50/PR saturated micro-bounty ($1,500 total)."
+    }
+  }
+}

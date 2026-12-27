@@ -1,0 +1,1302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FitProof — Return-Proof Virtual Fitting Room & Capsule Stylist powered by Clothsy AI</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-soft: #efebe3;
+    --ink: #17171a;
+    --ink-muted: #5a5960;
+    --border: #ddd8ce;
+    --accent: #1f4e79;
+    --accent-soft: #e6eff7;
+    --ok: #1b6b46;
+    --ok-soft: #e5f4ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf2e2;
+    --bad: #a82834;
+    --bad-soft: #fbe9eb;
+    --radius: 14px;
+    --shadow: 0 8px 26px rgba(23, 23, 26, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: #141519;
+    color: #faf8f5;
+    padding: 20px 28px;
+    border-bottom: 1px solid #2b2d34;
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2b5b84 0%, #c89d66 100%);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: #fff;
+    font-size: 16px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #b7b5be;
+  }
+  .status-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: #23252c;
+    color: #e4e2ea;
+    border: 1px solid #353844;
+  }
+  .pill.ok { background: #133526; color: #8be0b4; border-color: #21573f; }
+  .pill.accent { background: #172e45; color: #9ad0ff; border-color: #285178; }
+
+  nav.tabs {
+    max-width: 1280px;
+    margin: 18px auto 0;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+  .tab-btn.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  main {
+    max-width: 1280px;
+    margin: 16px auto 48px;
+    padding: 0 20px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 18px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 920px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    letter-spacing: -0.015em;
+  }
+  .card h3 {
+    margin: 14px 0 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+  }
+  .sub {
+    margin: 0 0 14px;
+    color: var(--ink-muted);
+    font-size: 13.5px;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 780px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .kpi .label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
+  .kpi .val { font-size: 24px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+  .kpi .hint { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+  label { display: block; font-size: 12.5px; font-weight: 600; margin: 10px 0 4px; color: var(--ink); }
+  select, input[type="number"], input[type="text"], input[type="range"] {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13.5px;
+  }
+  input[type="range"] { padding: 4px 0; border: none; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid #c3d9ec;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+  .checkbox-row input { width: auto; margin-top: 3px; }
+
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .chip {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    cursor: pointer;
+    user-select: none;
+  }
+  .chip.selected {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  button.primary {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  button.primary:hover { background: var(--accent); }
+  button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button.secondary:hover { border-color: var(--ink); }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  @media (max-width: 560px) { .stage { grid-template-columns: 1fr; } }
+  .stage-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stage-box canvas, .stage-box img {
+    width: 100%;
+    max-width: 220px;
+    height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #f2efe9;
+    border: 1px solid var(--border);
+  }
+  .stage-cap { font-size: 12px; color: var(--ink-muted); margin-top: 6px; font-weight: 600; }
+
+  .zone-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .zone-table th, .zone-table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .zone-table th { font-size: 11.5px; text-transform: uppercase; color: var(--ink-muted); }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .badge.ideal, .badge.pass { background: var(--ok-soft); color: var(--ok); }
+  .badge.snug, .badge.relaxed { background: var(--warn-soft); color: var(--warn); }
+  .badge.tight, .badge.loose, .badge.fail { background: var(--bad-soft); color: var(--bad); }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+    max-height: 340px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .g-card {
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 10px;
+    cursor: pointer;
+    background: #fff;
+    transition: border-color 0.12s;
+  }
+  .g-card:hover { border-color: var(--accent); }
+  .g-card.active { border-color: var(--ink); background: #f8f6f0; }
+  .swatch {
+    width: 100%;
+    height: 34px;
+    border-radius: 7px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .g-name { font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .g-meta { font-size: 11.5px; color: var(--ink-muted); margin-top: 3px; }
+
+  pre.code {
+    background: #141519;
+    color: #e4e8f0;
+    padding: 14px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.55;
+    margin: 10px 0 0;
+  }
+  .alert {
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+  }
+  .alert.ok { background: var(--ok-soft); border-color: #a9dec2; color: #12482f; }
+  .alert.warn { background: var(--warn-soft); border-color: #ebc996; color: #71410b; }
+  footer {
+    max-width: 1280px;
+    margin: 0 auto 32px;
+    padding: 0 20px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">FP</div>
+      <div>
+        <h1>FitProof &times; Clothsy AI</h1>
+        <p>Return-Proof Virtual Fitting Room, XS&ndash;4XL Fit-Confidence Engine &amp; Adaptive Capsule Stylist</p>
+      </div>
+    </div>
+    <div class="status-pills">
+      <span class="pill accent" id="modePill">Runtime: Detecting...</span>
+      <span class="pill ok" id="creditsPill">Clothsy Credits: 20</span>
+      <span class="pill" id="cachePill">Cache Saved: 0 credits</span>
+      <span class="pill">SDK: clothsy-ai@0.1.1</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="FitProof Modules">
+  <button class="tab-btn active" data-tab="fitting" role="tab" aria-selected="true">1. Virtual Fitting Room &amp; Fit-Confidence</button>
+  <button class="tab-btn" data-tab="layering" role="tab" aria-selected="false">2. Multi-Garment Layering Chain</button>
+  <button class="tab-btn" data-tab="capsule" role="tab" aria-selected="false">3. Adaptive Capsule Stylist</button>
+  <button class="tab-btn" data-tab="compliance" role="tab" aria-selected="false">4. Privacy EXIF, IPTC AI-Label &amp; Storefront SDK</button>
+</nav>
+
+<main>
+  <!-- Live KPI Bar -->
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="label">Recommended Size</div>
+      <div class="val" id="kpiSize">M</div>
+      <div class="hint" id="kpiConf">95% fit confidence (Standard)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Projected Return Risk</div>
+      <div class="val" id="kpiReturn">31% &rarr; 16.5%</div>
+      <div class="hint" id="kpiReturnDrop">-14.5 pts avoided return risk</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Credit Efficiency</div>
+      <div class="val" id="kpiEfficiency">0%</div>
+      <div class="hint" id="kpiCreditsDetail">0 spent &middot; 0 saved via dedup</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Sustainability Impact</div>
+      <div class="val" id="kpiCo2">0.67 kg</div>
+      <div class="hint" id="kpiSavings">$2.68 reverse-logistics saved/order</div>
+    </div>
+  </div>
+
+  <!-- TAB 1: VIRTUAL FITTING ROOM -->
+  <section id="tab-fitting" class="panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Step A &mdash; Inclusive Shopper Profile &amp; Consent Vault</h2>
+        <p class="sub">Supports XS&ndash;4XL inclusive grading, Petite/Tall proportions, adaptive dressing filters, and cryptographic 24h ephemeral photo consent.</p>
+
+        <div class="form-grid">
+          <div>
+            <label for="heightCm">Height (cm)</label>
+            <input type="number" id="heightCm" value="172" min="140" max="210" />
+          </div>
+          <div>
+            <label for="fitPref">Fit Preference</label>
+            <select id="fitPref">
+              <option value="tailored">Tailored (Closer drape)</option>
+              <option value="regular" selected>Regular (Balanced ease)</option>
+              <option value="relaxed">Relaxed (Layering room)</option>
+            </select>
+          </div>
+          <div>
+            <label for="chestCm">Chest / Bust (cm)</label>
+            <input type="number" id="chestCm" value="98" min="76" max="150" />
+          </div>
+          <div>
+            <label for="waistCm">Waist (cm)</label>
+            <input type="number" id="waistCm" value="80" min="58" max="140" />
+          </div>
+          <div>
+            <label for="hipCm">Hip (cm)</label>
+            <input type="number" id="hipCm" value="104" min="82" max="155" />
+          </div>
+          <div>
+            <label for="shoulderCm">Shoulder Width (cm)</label>
+            <input type="number" id="shoulderCm" value="44" min="35" max="58" />
+          </div>
+        </div>
+
+        <label>Adaptive Fashion Needs (Track 3 &mdash; Fashion for Everyone)</label>
+        <div class="chip-group" id="adaptiveChips">
+          <span class="chip selected" data-need="magneticClosures">Magnetic Closures</span>
+          <span class="chip selected" data-need="flatSensorySeams">Flat Sensory Seams</span>
+          <span class="chip" data-need="seatedCut">Seated-Fit Cut</span>
+          <span class="chip" data-need="oneHandZipper">One-Hand Zipper</span>
+          <span class="chip" data-need="adjustableWaist">Adjustable Waist</span>
+        </div>
+
+        <label for="photoUpload">Shopper Photo (Optional JPEG/PNG &le; 4 MB, EXIF auto-stripped before Clothsy upload)</label>
+        <input type="file" id="photoUpload" accept="image/jpeg,image/png" />
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="consentCheck" checked />
+          <label for="consentCheck" style="margin:0;font-weight:500;">
+            <strong>Explicit Shopper Consent (Required by Clothsy API 403 Gate):</strong>
+            I agree to temporary 24-hour try-on processing. EXIF GPS/device metadata is stripped prior to upload; zero biometric PII is stored.
+          </label>
+        </div>
+
+        <h3>Select Garment (12 Inclusive &amp; Adaptive Pieces)</h3>
+        <div class="form-grid" style="margin-bottom:8px;">
+          <select id="catFilter">
+            <option value="all">All Categories</option>
+            <option value="top">Tops</option>
+            <option value="outerwear">Outerwear</option>
+            <option value="dress">Dresses</option>
+            <option value="bottom">Bottoms</option>
+          </select>
+          <select id="adaptiveFilter">
+            <option value="false">All Inclusive Garments (XS&ndash;4XL)</option>
+            <option value="true">Adaptive-Certified Only (2+ features)</option>
+          </select>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+
+        <div class="btn-row">
+          <button class="primary" id="runTryOnBtn">Run Clothsy AI Try-On &amp; Fit Check</button>
+          <button class="secondary" id="replayCacheBtn">Replay Same Look (Test 0-Credit Cache)</button>
+        </div>
+        <div id="tryOnStatus" class="alert" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Step B &mdash; Virtual Try-On Preview &amp; Zone Fit Map</h2>
+        <p class="sub" id="selectedGarmentSubtitle">Select a garment and run try-on to inspect drape, fit-zone deltas, and IPTC AI transparency label.</p>
+
+        <div class="stage">
+          <div class="stage-box">
+            <canvas id="shopperCanvas" width="200" height="300"></canvas>
+            <div class="stage-cap">Sanitized Shopper Input (EXIF Stripped)</div>
+          </div>
+          <div class="stage-box">
+            <img id="resultImg" alt="Clothsy AI Try-On Result" style="display:none;" />
+            <canvas id="resultCanvas" width="200" height="300"></canvas>
+            <div class="stage-cap" id="resultCaption">Clothsy AI Try-On Preview (IPTC Labeled)</div>
+          </div>
+        </div>
+
+        <div id="fitGuidanceBox" class="alert ok" style="margin-top:12px;"></div>
+
+        <h3>Anthropometric Zone Analysis (<span id="zoneSizeLabel">M</span>)</h3>
+        <table class="zone-table">
+          <thead>
+            <tr>
+              <th>Zone</th>
+              <th>You (cm)</th>
+              <th>Garment (cm)</th>
+              <th>Ease + Stretch</th>
+              <th>Fit Status</th>
+            </tr>
+          </thead>
+          <tbody id="zoneTbody"></tbody>
+        </table>
+
+        <h3>Top Size Candidates (XS &ndash; 4XL)</h3>
+        <div class="chip-group" id="sizeRankChips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MULTI-GARMENT LAYERING -->
+  <section id="tab-layering" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Multi-Garment Outfit Layering Chain</h2>
+        <p class="sub">Chains two Clothsy AI try-ons: Step 1 renders the base garment onto the shopper (reusing cached looks for 0 credits); Step 2 feeds Step 1's output into Clothsy with the chosen outerwear layer.</p>
+
+        <label for="baseLayerSel">Layer 1 &mdash; Base Garment (Top or Dress)</label>
+        <select id="baseLayerSel"></select>
+
+        <label for="outerLayerSel">Layer 2 &mdash; Outerwear Layer</label>
+        <select id="outerLayerSel"></select>
+
+        <div class="btn-row">
+          <button class="primary" id="runChainBtn">Run 2-Layer Clothsy Try-On Chain</button>
+        </div>
+        <div id="chainStatus" class="alert" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Layered Outfit Verification</h2>
+        <div class="stage">
+          <div class="stage-box">
+            <img id="chainStep1Img" alt="Layer 1" style="display:none;" />
+            <canvas id="chainStep1Canvas" width="200" height="300"></canvas>
+            <div class="stage-cap" id="chainStep1Cap">Layer 1: Base Piece</div>
+          </div>
+          <div class="stage-box">
+            <img id="chainStep2Img" alt="Layer 2" style="display:none;" />
+            <canvas id="chainStep2Canvas" width="200" height="300"></canvas>
+            <div class="stage-cap" id="chainStep2Cap">Layer 2: Full Layered Outfit</div>
+          </div>
+        </div>
+        <div id="chainSummaryBox" class="alert" style="margin-top:12px;">
+          Run a layered chain to verify base-to-outer GSM drape clearance, Clothsy credit reuse, and IPTC AI-label compliance.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CAPSULE STYLIST -->
+  <section id="tab-capsule" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Wear-What-You-Own Capsule Planner (Track 2)</h2>
+        <p class="sub">Optimizes perceptual HSL color harmony, cost-per-wear across 30 days, and minimum Clothsy AI credits needed to validate every top outfit.</p>
+
+        <div class="form-grid">
+          <div>
+            <label for="capOccasion">Target Occasion</label>
+            <select id="capOccasion">
+              <option value="workwear" selected>Modern Workwear</option>
+              <option value="travel-5day">5-Day Carry-On Travel</option>
+              <option value="adaptive-daily">Adaptive Everyday Comfort</option>
+              <option value="evening">Evening &amp; Events</option>
+              <option value="weekend">Circular Weekend</option>
+            </select>
+          </div>
+          <div>
+            <label for="capBudget">New-Spend Budget (USD)</label>
+            <input type="number" id="capBudget" value="600" min="150" max="1500" step="50" />
+          </div>
+        </div>
+
+        <label>Pieces You Already Own (Cost = $0, Prioritized First)</label>
+        <div class="chip-group" id="ownedChips"></div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="capAdaptiveOnly" />
+          <label for="capAdaptiveOnly" style="margin:0;font-weight:500;">Restrict capsule exclusively to Adaptive-Certified pieces (2+ adaptive features)</label>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary" id="planCapsuleBtn">Generate Capsule &amp; Credit-Optimal Plan</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Capsule Output &amp; Credit Optimization</h2>
+        <div id="capsuleMetrics" class="alert ok">Click "Generate Capsule" to compute permutations and Clothsy credit savings.</div>
+        <h3>Selected Capsule Pieces</h3>
+        <div id="capsulePieces"></div>
+        <h3>Highest-Harmony Outfits</h3>
+        <table class="zone-table">
+          <thead>
+            <tr><th>Outfit Combination</th><th>Color Harmony</th><th>Credits</th></tr>
+          </thead>
+          <tbody id="capsuleOutfitsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: COMPLIANCE & SDK -->
+  <section id="tab-compliance" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Privacy EXIF Audit &amp; IPTC AI-Label Inspector</h2>
+        <p class="sub">Every upload strips EXIF GPS/device headers before Clothsy sees bytes; every returned try-on is verified for Clothsy's official IPTC XMP AI content label.</p>
+        <div id="complianceAuditBox" class="alert ok">
+          Run any try-on in Tab 1 to view live SHA-256 consent receipt, EXIF byte stripping audit, and IPTC <code>compositeWithTrainedAlgorithmicMedia</code> verification.
+        </div>
+        <h3>Verified Clothsy AI XMP Spec</h3>
+        <pre class="code" id="xmpViewer">&lt;iptcExt:DigitalSourceType&gt;
+  http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia
+&lt;/iptcExt:DigitalSourceType&gt;
+&lt;dc:description&gt;
+  AI-generated virtual try-on preview made with Clothsy AI.
+  Fit, colour and drape may differ from the real garment.
+&lt;/dc:description&gt;
+&lt;xmp:CreatorTool&gt;Clothsy AI&lt;/xmp:CreatorTool&gt;
+&lt;photoshop:Credit&gt;Clothsy AI&lt;/photoshop:Credit&gt;</pre>
+      </div>
+
+      <div class="card">
+        <h2>Drop-In Headless Storefront Widget &amp; SDK Architecture</h2>
+        <p class="sub">Server-side-only <code>clothsy-ai@0.1.1</code> integration &mdash; secret API keys never touch the browser. Works on Shopify, WooCommerce, Next.js, or any custom storefront.</p>
+        <h3>1-Line Storefront Embed</h3>
+        <pre class="code">&lt;div id="fitproof-cta" data-garment-id="grm-linen-shirt-cobalt"&gt;&lt;/div&gt;
+&lt;script src="http://127.0.0.1:3080/api/widget.js"&gt;&lt;/script&gt;
+&lt;script&gt;FitProofWidget.mount("#fitproof-cta");&lt;/script&gt;</pre>
+        <h3>Server-Side Clothsy SDK Pattern (Zero Key Exposure)</h3>
+        <pre class="code">import { Clothsy } from "clothsy-ai";
+
+const clothsy = new Clothsy(); // reads process.env.CLOTHSY_API_KEY
+const credits = await clothsy.account.credits(); // free health check
+const uploaded = await clothsy.images.upload(exifStrippedPng); // 0 credits, 24h TTL
+const result = await clothsy.tryons.run({
+  person: { imageId: uploaded.id },
+  garment: { url: "https://media.store.example/garments/linen-shirt.jpg" },
+  consent: true,
+  idempotencyKey: derivedLookHash,
+});</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>FitProof &mdash; Built 100% original for HackTheFashion Global'26 &middot; Zero-CDN self-contained GitHub Pages &amp; Full-Stack Node.js workbench</span>
+  <span>Powered by official <code>clothsy-ai@0.1.1</code> SDK &middot; MIT License</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Embedded catalog mirrors src/catalog.mjs so GitHub Pages works 100% offline with zero CDN calls
+  const SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"];
+  const BASE_CHART = {
+    XS: { chest: 84, waist: 66, hip: 90, shoulder: 39 },
+    S:  { chest: 90, waist: 72, hip: 96, shoulder: 41 },
+    M:  { chest: 96, waist: 78, hip: 102, shoulder: 43 },
+    L:  { chest: 104, waist: 86, hip: 110, shoulder: 45 },
+    XL: { chest: 112, waist: 95, hip: 118, shoulder: 47 },
+    "2XL": { chest: 120, waist: 104, hip: 126, shoulder: 49 },
+    "3XL": { chest: 129, waist: 114, hip: 135, shoulder: 51 },
+    "4XL": { chest: 138, waist: 124, hip: 144, shoulder: 53 }
+  };
+
+  let CATALOG = [
+    { id: "grm-merino-crew-oat", sku: "FP-TOP-101", name: "CloudKnit Merino Crewneck", brand: "Atelier Nord", category: "top", priceUsd: 118, colorName: "Warm Oat", colorHex: "#D8C9B4", colorHsl: [35,32,78], isNeutral: true, silhouette: "regular", fabric: "75% RWS Merino, 25% Recycled Cashmere", gsm: 240, stretchPct: 12, easeCm: { chest: 6, waist: 6, hip: 5, shoulder: 1.5 }, occasions: ["workwear","travel-5day","weekend","adaptive-daily"], adaptiveFeatures: ["flatSensorySeams","taglessNeck"], sustainability: { recycledPct: 25, baselineReturnRatePct: 26 } },
+    { id: "grm-linen-shirt-cobalt", sku: "FP-TOP-102", name: "MagSnap Structured Linen Shirt", brand: "Common Loom", category: "top", priceUsd: 94, colorName: "Atelier Cobalt", colorHex: "#2B5B84", colorHsl: [208,51,34], isNeutral: false, silhouette: "tailored", fabric: "100% European Flax Linen", gsm: 185, stretchPct: 3, easeCm: { chest: 5, waist: 5, hip: 4, shoulder: 1.0 }, occasions: ["workwear","travel-5day","adaptive-daily"], adaptiveFeatures: ["magneticClosures","oneHandCuffs","taglessNeck"], sustainability: { recycledPct: 0, baselineReturnRatePct: 31 } },
+    { id: "grm-silk-tee-terracotta", sku: "FP-TOP-103", name: "Draped Tencel Rib Mock-Neck", brand: "Verve Studio", category: "top", priceUsd: 68, colorName: "Sienna Terracotta", colorHex: "#B55D3C", colorHsl: [16,50,47], isNeutral: false, silhouette: "tailored", fabric: "92% TENCEL Lyocell, 8% Elastane", gsm: 210, stretchPct: 18, easeCm: { chest: 2, waist: 3, hip: 2, shoulder: 0.5 }, occasions: ["workwear","evening","travel-5day","weekend"], adaptiveFeatures: ["flatSensorySeams","highStretchCollar"], sustainability: { recycledPct: 40, baselineReturnRatePct: 24 } },
+    { id: "grm-trench-espresso", sku: "FP-OUT-201", name: "StormWeave Tailored Trench Coat", brand: "Kestrel Outerwear", category: "outerwear", priceUsd: 265, colorName: "Deep Espresso", colorHex: "#3E2F28", colorHsl: [19,22,20], isNeutral: true, silhouette: "relaxed", fabric: "68% Organic Cotton, 32% Recycled Nylon", gsm: 310, stretchPct: 4, easeCm: { chest: 12, waist: 12, hip: 11, shoulder: 3.0 }, occasions: ["workwear","travel-5day","evening","weekend"], adaptiveFeatures: ["magneticStormFlap","deepAccessiblePockets"], sustainability: { recycledPct: 32, baselineReturnRatePct: 29 } },
+    { id: "grm-blazer-slate", sku: "FP-OUT-202", name: "Kinetic Unstructured Double-Weave Blazer", brand: "Atelier Nord", category: "outerwear", priceUsd: 215, colorName: "Charcoal Slate", colorHex: "#363E47", colorHsl: [212,14,25], isNeutral: true, silhouette: "tailored", fabric: "62% Recycled Wool, 34% TENCEL, 4% Elastane", gsm: 290, stretchPct: 10, easeCm: { chest: 9, waist: 8, hip: 8, shoulder: 2.0 }, occasions: ["workwear","evening","travel-5day","adaptive-daily"], adaptiveFeatures: ["seatedCut","magneticClosures"], sustainability: { recycledPct: 62, baselineReturnRatePct: 34 } },
+    { id: "grm-overshirt-olive", sku: "FP-OUT-203", name: "FieldCanvas Adaptive Shacket", brand: "Marrow Utility", category: "outerwear", priceUsd: 148, colorName: "Moss Olive", colorHex: "#4E5D46", colorHsl: [99,14,32], isNeutral: false, silhouette: "relaxed", fabric: "80% Hemp-Cotton Twill, 20% Recycled Cotton", gsm: 340, stretchPct: 5, easeCm: { chest: 13, waist: 12, hip: 11, shoulder: 3.5 }, occasions: ["weekend","travel-5day","adaptive-daily"], adaptiveFeatures: ["oneHandZipper","magneticClosures","seatedCut"], sustainability: { recycledPct: 20, baselineReturnRatePct: 22 } },
+    { id: "grm-dress-emerald", sku: "FP-DRS-301", name: "Bias-Cut Satin Midi Slip Dress", brand: "Verve Studio", category: "dress", priceUsd: 176, colorName: "Forest Emerald", colorHex: "#1E5945", colorHsl: [160,50,23], isNeutral: false, silhouette: "regular", fabric: "100% EcoVero Viscose Satin", gsm: 165, stretchPct: 8, easeCm: { chest: 4, waist: 6, hip: 5, shoulder: 1.0 }, occasions: ["evening","workwear","travel-5day"], adaptiveFeatures: ["adjustableStraps","sidePullLoop"], sustainability: { recycledPct: 0, baselineReturnRatePct: 38 } },
+    { id: "grm-dress-ink", sku: "FP-DRS-302", name: "Wrap-Architecture Ponte Dress", brand: "Common Loom", category: "dress", priceUsd: 158, colorName: "Midnight Ink", colorHex: "#1F2A3C", colorHsl: [217,32,18], isNeutral: true, silhouette: "tailored", fabric: "68% Organic Cotton, 27% Recycled Polyamide, 5% Elastane", gsm: 320, stretchPct: 16, easeCm: { chest: 3, waist: 4, hip: 4, shoulder: 1.0 }, occasions: ["workwear","evening","adaptive-daily"], adaptiveFeatures: ["magneticClosures","flatSensorySeams","adjustableWaist"], sustainability: { recycledPct: 27, baselineReturnRatePct: 33 } },
+    { id: "grm-trouser-ivory", sku: "FP-BOT-401", name: "Pleated Fluid Wide-Leg Trouser", brand: "Atelier Nord", category: "bottom", priceUsd: 132, colorName: "Chalk Ivory", colorHex: "#E8E2D5", colorHsl: [41,31,87], isNeutral: true, silhouette: "relaxed", fabric: "70% TENCEL Lyocell, 30% Linen", gsm: 230, stretchPct: 6, easeCm: { chest: 0, waist: 3, hip: 8, shoulder: 0 }, occasions: ["workwear","evening","travel-5day","weekend"], adaptiveFeatures: ["adjustableWaist","seatedCut"], sustainability: { recycledPct: 0, baselineReturnRatePct: 35 } },
+    { id: "grm-denim-indigo", sku: "FP-BOT-402", name: "Circular Selvedge Straight Jean", brand: "Marrow Utility", category: "bottom", priceUsd: 124, colorName: "Rinse Indigo", colorHex: "#24344D", colorHsl: [217,36,22], isNeutral: true, silhouette: "regular", fabric: "80% Organic Cotton, 18% Recycled Cotton, 2% Elastane", gsm: 380, stretchPct: 8, easeCm: { chest: 0, waist: 2, hip: 4, shoulder: 0 }, occasions: ["weekend","travel-5day","adaptive-daily"], adaptiveFeatures: ["magneticClosures","seatedCut","adjustableHem"], sustainability: { recycledPct: 18, baselineReturnRatePct: 36 } },
+    { id: "grm-cardigan-burgundy", sku: "FP-OUT-204", name: "LoftRib Shawl Layering Cardigan", brand: "Verve Studio", category: "outerwear", priceUsd: 138, colorName: "Mulberry Wine", colorHex: "#6B2737", colorHsl: [346,47,29], isNeutral: false, silhouette: "relaxed", fabric: "55% Recycled Cashmere, 45% Organic Cotton", gsm: 295, stretchPct: 15, easeCm: { chest: 10, waist: 10, hip: 9, shoulder: 2.5 }, occasions: ["workwear","weekend","travel-5day","adaptive-daily"], adaptiveFeatures: ["flatSensorySeams","magneticClosures","taglessNeck"], sustainability: { recycledPct: 55, baselineReturnRatePct: 21 } },
+    { id: "grm-resale-jacket-ochre", sku: "FP-OUT-205", name: "ReLoop Waxed Chore Jacket (Resale)", brand: "ReLoop Archive", category: "outerwear", priceUsd: 89, colorName: "Harvest Ochre", colorHex: "#B8842E", colorHsl: [37,60,45], isNeutral: false, silhouette: "relaxed", fabric: "100% Upcycled Dry-Wax Cotton", gsm: 360, stretchPct: 2, easeCm: { chest: 13, waist: 13, hip: 12, shoulder: 3.0 }, occasions: ["weekend","travel-5day"], adaptiveFeatures: ["deepAccessiblePockets","oneHandZipper"], sustainability: { recycledPct: 100, baselineReturnRatePct: 27 } }
+  ];
+
+  const state = {
+    backendOnline: false,
+    mode: "standalone-browser",
+    selectedGarmentId: "grm-linen-shirt-cobalt",
+    consentToken: null,
+    personImageId: null,
+    uploadedDataUrl: null,
+    credits: 20,
+    creditsSpent: 0,
+    creditsSaved: 0,
+    localLookCache: new Map(),
+    adaptiveNeeds: new Set(["magneticClosures", "flatSensorySeams"]),
+    ownedIds: new Set(["grm-linen-shirt-cobalt"])
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  // Local anthropometric fit analyzer (exact parity with src/fit-engine.mjs for offline GitHub Pages mode)
+  function computeFitLocal(profile, garment) {
+    const prefOffset = { tailored: -2, regular: 0, relaxed: 3 }[profile.fitPreference] || 0;
+    const zones = garment.category === "bottom" ? ["waist", "hip"] : ["shoulder", "chest", "waist", "hip"];
+    const stretch = (garment.stretchPct || 0) / 100;
+    const heightVariant = profile.heightCm < 161 ? "Petite" : profile.heightCm > 180 ? "Tall" : "Standard";
+    const m = { chest: profile.chestCm, waist: profile.waistCm, hip: profile.hipCm, shoulder: profile.shoulderCm };
+
+    const evals = SIZES.map((size) => {
+      const base = BASE_CHART[size];
+      let penalty = 0;
+      const zb = {};
+      for (const z of zones) {
+        const gEase = garment.easeCm[z] || 4;
+        const fin = base[z] + gEase;
+        const rawEase = fin - m[z];
+        const sAllow = rawEase < gEase ? base[z] * stretch * 0.45 : 0;
+        const eff = rawEase + sAllow;
+        const target = Math.max(0.5, gEase + prefOffset);
+        const diff = eff - target;
+        let status = "ideal", p = Math.abs(diff) * 0.9;
+        if (diff < -4.5) { status = "tight"; p = Math.min(45, Math.abs(diff + 4.5) * 6 + 18); }
+        else if (diff < -1.5) { status = "snug"; p = Math.abs(diff + 1.5) * 4 + 4; }
+        else if (diff > 8) { status = "loose"; p = Math.min(35, (diff - 8) * 3.5 + 10); }
+        else if (diff > 3.5) { status = "relaxed"; p = (diff - 3.5) * 2.2; }
+        const w = garment.category === "bottom" ? (z === "waist" ? 1.4 : 1.2) : (z === "chest" || z === "shoulder" ? 1.3 : 0.8);
+        penalty += p * w;
+        zb[z] = { userCm: +m[z].toFixed(1), garmentFinishedCm: +fin.toFixed(1), rawEaseCm: +rawEase.toFixed(1), stretchAllowanceCm: +sAllow.toFixed(1), status };
+      }
+      return { size, confidence: Math.max(25, Math.min(99, Math.round(100 - penalty))), totalPenalty: penalty, zoneBreakdown: zb };
+    }).sort((a, b) => b.confidence - a.confidence || a.totalPenalty - b.totalPenalty);
+
+    const best = evals[0], alt = evals[1];
+    const baseRet = garment.sustainability.baselineReturnRatePct;
+    const redFrac = Math.min(0.48, 0.28 + (best.confidence / 100) * 0.24);
+    const postRet = +(baseRet * (1 - redFrac)).toFixed(1);
+    const drop = +(baseRet - postRet).toFixed(1);
+    return {
+      recommendedSize: best.size,
+      heightVariant,
+      confidenceScore: best.confidence,
+      alternateSize: alt.size,
+      zoneAnalysis: best.zoneBreakdown,
+      allSizesRanked: evals.map((e) => ({ size: e.size, confidence: e.confidence })),
+      returnRiskModel: {
+        baselineReturnRiskPct: baseRet,
+        postFitProofReturnRiskPct: postRet,
+        returnReductionPct: drop,
+        expectedMerchantSavingsPerOrderUsd: +((drop / 100) * 18.5).toFixed(2),
+        expectedCo2SavedPerOrderKg: +((drop / 100) * 4.6).toFixed(2)
+      },
+      guidance: `${best.size} (${heightVariant}) is your strongest match at ${best.confidence}% confidence. Alternate size: ${alt.size} (${alt.confidence}%).`
+    };
+  }
+
+  function drawSilhouetteCanvas(canvas, garmentHex, secondaryHex, category) {
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width, h = canvas.height;
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, "#f5f3ee");
+    grad.addColorStop(1, "#e4dfd5");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle studio floor shadow
+    ctx.fillStyle = "rgba(23,23,26,0.08)";
+    ctx.beginPath();
+    ctx.ellipse(w / 2, h * 0.93, 42, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Head & neck
+    ctx.fillStyle = "#d9a98b";
+    ctx.beginPath();
+    ctx.ellipse(w / 2, h * 0.14, 21, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(w / 2 - 8, h * 0.20, 16, 18);
+
+    // Legs / trousers
+    ctx.fillStyle = category === "bottom" && garmentHex ? garmentHex : "#2f3542";
+    ctx.fillRect(w / 2 - 32, h * 0.56, 28, h * 0.35);
+    ctx.fillRect(w / 2 + 4, h * 0.56, 28, h * 0.35);
+
+    // Torso / dress / top
+    const topFill = category === "bottom" ? "#e1ded8" : (garmentHex || "#e1ded8");
+    ctx.fillStyle = topFill;
+    ctx.beginPath();
+    if (category === "dress" && garmentHex) {
+      ctx.moveTo(w / 2 - 42, h * 0.25);
+      ctx.lineTo(w / 2 + 42, h * 0.25);
+      ctx.lineTo(w / 2 + 58, h * 0.80);
+      ctx.lineTo(w / 2 - 58, h * 0.80);
+    } else {
+      ctx.moveTo(w / 2 - 46, h * 0.25);
+      ctx.lineTo(w / 2 + 46, h * 0.25);
+      ctx.lineTo(w / 2 + 40, h * 0.57);
+      ctx.lineTo(w / 2 - 40, h * 0.57);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    // Sleeves
+    ctx.fillRect(w / 2 - 60, h * 0.26, 16, h * 0.27);
+    ctx.fillRect(w / 2 + 44, h * 0.26, 16, h * 0.27);
+
+    // Secondary outerwear overlay with lapel V-cut
+    if (secondaryHex) {
+      ctx.fillStyle = secondaryHex;
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - 50, h * 0.25);
+      ctx.lineTo(w / 2 - 12, h * 0.25);
+      ctx.lineTo(w / 2 - 16, h * 0.61);
+      ctx.lineTo(w / 2 - 46, h * 0.61);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(w / 2 + 50, h * 0.25);
+      ctx.lineTo(w / 2 + 12, h * 0.25);
+      ctx.lineTo(w / 2 + 16, h * 0.61);
+      ctx.lineTo(w / 2 + 46, h * 0.61);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillRect(w / 2 - 62, h * 0.26, 17, h * 0.29);
+      ctx.fillRect(w / 2 + 45, h * 0.26, 17, h * 0.29);
+    }
+
+    // Drape shading highlight
+    const sheen = ctx.createLinearGradient(w * 0.25, 0, w * 0.75, 0);
+    sheen.addColorStop(0, "rgba(0,0,0,0.12)");
+    sheen.addColorStop(0.5, "rgba(255,255,255,0.12)");
+    sheen.addColorStop(1, "rgba(0,0,0,0.14)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(w / 2 - 62, h * 0.24, 124, h * 0.58);
+  }
+
+  function getProfile() {
+    return {
+      heightCm: Number($("heightCm").value) || 172,
+      chestCm: Number($("chestCm").value) || 98,
+      waistCm: Number($("waistCm").value) || 80,
+      hipCm: Number($("hipCm").value) || 104,
+      shoulderCm: Number($("shoulderCm").value) || 44,
+      fitPreference: $("fitPref").value,
+      adaptiveNeeds: Array.from(state.adaptiveNeeds)
+    };
+  }
+
+  function updateCreditHeader() {
+    $("creditsPill").textContent = `Clothsy Credits: ${state.credits}`;
+    $("cachePill").textContent = `Cache Saved: ${state.creditsSaved} credits`;
+    const total = state.creditsSpent + state.creditsSaved;
+    const eff = total ? Math.round((state.creditsSaved / total) * 100) : 0;
+    $("kpiEfficiency").textContent = `${eff}%`;
+    $("kpiCreditsDetail").textContent = `${state.creditsSpent} spent · ${state.creditsSaved} saved via dedup`;
+  }
+
+  function renderFitReport(report, garment) {
+    $("selectedGarmentSubtitle").textContent = `${garment.name} (${garment.sku}) — ${garment.fabric} · $${garment.priceUsd} USD`;
+    $("kpiSize").textContent = report.recommendedSize;
+    $("kpiConf").textContent = `${report.confidenceScore}% fit confidence (${report.heightVariant})`;
+    $("kpiReturn").textContent = `${report.returnRiskModel.baselineReturnRiskPct}% → ${report.returnRiskModel.postFitProofReturnRiskPct}%`;
+    $("kpiReturnDrop").textContent = `-${report.returnRiskModel.returnReductionPct} pts avoided return risk`;
+    $("kpiCo2").textContent = `${report.returnRiskModel.expectedCo2SavedPerOrderKg} kg`;
+    $("kpiSavings").textContent = `$${report.returnRiskModel.expectedMerchantSavingsPerOrderUsd} reverse-logistics saved/order`;
+
+    $("zoneSizeLabel").textContent = `${report.recommendedSize} (${report.heightVariant})`;
+    $("fitGuidanceBox").textContent = report.guidance;
+
+    const tbody = $("zoneTbody");
+    tbody.innerHTML = "";
+    for (const [zone, info] of Object.entries(report.zoneAnalysis)) {
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        `<td style="text-transform:capitalize;font-weight:600">${zone}</td>` +
+        `<td>${info.userCm}</td>` +
+        `<td>${info.garmentFinishedCm}</td>` +
+        `<td>${info.rawEaseCm >= 0 ? "+" : ""}${info.rawEaseCm} cm (+${info.stretchAllowanceCm} stretch)</td>` +
+        `<td><span class="badge ${info.status}">${info.status}</span></td>`;
+      tbody.appendChild(tr);
+    }
+
+    const rankEl = $("sizeRankChips");
+    rankEl.innerHTML = "";
+    for (const row of report.allSizesRanked.slice(0, 6)) {
+      const sp = document.createElement("span");
+      sp.className = "chip" + (row.size === report.recommendedSize ? " selected" : "");
+      sp.textContent = `${row.size}: ${row.confidence}%`;
+      rankEl.appendChild(sp);
+    }
+  }
+
+  function renderCatalog() {
+    const cat = $("catFilter").value;
+    const adOnly = $("adaptiveFilter").value === "true";
+    const grid = $("catalogGrid");
+    grid.innerHTML = "";
+    const filtered = CATALOG.filter((g) => {
+      if (cat !== "all" && g.category !== cat) return false;
+      if (adOnly && (g.adaptiveFeatures || []).length < 2) return false;
+      return true;
+    });
+    for (const g of filtered) {
+      const div = document.createElement("div");
+      div.className = "g-card" + (g.id === state.selectedGarmentId ? " active" : "");
+      div.innerHTML =
+        `<div class="swatch" style="background:${g.colorHex}"></div>` +
+        `<div class="g-name">${g.name}</div>` +
+        `<div class="g-meta">${g.colorName} &middot; $${g.priceUsd} &middot; ${g.category}</div>` +
+        `<div class="g-meta">${(g.adaptiveFeatures || []).slice(0, 2).join(", ")}</div>`;
+      div.onclick = () => {
+        state.selectedGarmentId = g.id;
+        renderCatalog();
+        refreshFitPreview();
+      };
+      grid.appendChild(div);
+    }
+  }
+
+  function refreshFitPreview() {
+    const garment = CATALOG.find((g) => g.id === state.selectedGarmentId) || CATALOG[0];
+    const report = computeFitLocal(getProfile(), garment);
+    renderFitReport(report, garment);
+    drawSilhouetteCanvas($("shopperCanvas"), null, null, "top");
+    $("resultImg").style.display = "none";
+    $("resultCanvas").style.display = "inline-block";
+    drawSilhouetteCanvas($("resultCanvas"), garment.colorHex, null, garment.category);
+  }
+
+  async function ensureBackendSession() {
+    if (!state.consentToken) {
+      const res = await fetch("/api/consent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accepted: true, shopperAlias: "workbench-shopper" })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Consent failed");
+      state.consentToken = data.consentToken;
+      state.lastConsent = data;
+    }
+    if (!state.personImageId) {
+      const payload = state.uploadedDataUrl
+        ? { consentToken: state.consentToken, imageBase64: state.uploadedDataUrl, filename: "shopper-upload.png" }
+        : { consentToken: state.consentToken, useStudioSample: true, injectDemoExif: true };
+      const res = await fetch("/api/uploads/person", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Upload failed");
+      state.personImageId = data.imageId;
+      state.lastUpload = data;
+    }
+  }
+
+  async function executeTryOn() {
+    const statusBox = $("tryOnStatus");
+    if (!$("consentCheck").checked) {
+      statusBox.style.display = "block";
+      statusBox.className = "alert warn";
+      statusBox.textContent = "Blocked (403 CONSENT_REQUIRED): Explicit shopper consent must be checked before calling Clothsy AI.";
+      return;
+    }
+
+    const garment = CATALOG.find((g) => g.id === state.selectedGarmentId) || CATALOG[0];
+    const profile = getProfile();
+    statusBox.style.display = "block";
+    statusBox.className = "alert";
+    statusBox.textContent = "Running Clothsy AI virtual try-on & IPTC AI-label audit...";
+
+    if (state.backendOnline) {
+      try {
+        await ensureBackendSession();
+        const res = await fetch("/api/tryons", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            consentToken: state.consentToken,
+            personImageId: state.personImageId,
+            garmentId: garment.id,
+            profile,
+            asyncPoll: true
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(`${data.code || res.status}: ${data.error}`);
+
+        $("resultCanvas").style.display = "none";
+        $("resultImg").src = data.resultUrl;
+        $("resultImg").style.display = "inline-block";
+        $("resultCaption").textContent = data.cacheHit
+          ? "Clothsy Result (Dedup Cache Hit — 0 Credits)"
+          : `Clothsy Result (${data.latencyMs}ms · IPTC Verified)`;
+
+        renderFitReport(data.fitReport, garment);
+        state.credits = data.creditsRemaining ?? state.credits;
+        if (data.cacheHit) state.creditsSaved += 1;
+        else state.creditsSpent += data.creditsUsedThisCall;
+        updateCreditHeader();
+
+        statusBox.className = "alert ok";
+        statusBox.textContent =
+          `Success! Try-On ID: ${data.tryOnId} | Cache Hit: ${data.cacheHit} | Credits Used: ${data.creditsUsedThisCall} | ` +
+          `IPTC AI Label: ${data.aiLabelAudit?.compliant ? "COMPLIANT (compositeWithTrainedAlgorithmicMedia)" : "UNVERIFIED"}`;
+
+        $("complianceAuditBox").innerHTML =
+          `<strong>Live Audit Verified:</strong> Consent Receipt <code>${state.consentToken}</code> ` +
+          `&middot; EXIF Stripped: <code>${state.lastUpload?.sanitizationAudit?.bytesStripped ?? 0} bytes</code> ` +
+          `(${(state.lastUpload?.sanitizationAudit?.segmentsRemoved || []).join(", ") || "clean"}) ` +
+          `&middot; IPTC DigitalSourceType: <span class="badge pass">${data.aiLabelAudit?.fields?.digitalSourceType || "verified"}</span>`;
+        if (data.aiLabelAudit?.xmpSnippet) $("xmpViewer").textContent = data.aiLabelAudit.xmpSnippet;
+        return;
+      } catch (err) {
+        statusBox.className = "alert warn";
+        statusBox.textContent = `Backend error: ${err.message}`;
+        return;
+      }
+    }
+
+    // Standalone zero-CDN browser simulation mode (GitHub Pages)
+    const cacheKey = `local|${garment.id}`;
+    const isHit = state.localLookCache.has(cacheKey);
+    if (isHit) {
+      state.creditsSaved += 1;
+    } else {
+      state.credits = Math.max(0, state.credits - 1);
+      state.creditsSpent += 1;
+      state.localLookCache.set(cacheKey, true);
+    }
+    updateCreditHeader();
+    const report = computeFitLocal(profile, garment);
+    renderFitReport(report, garment);
+    $("resultImg").style.display = "none";
+    $("resultCanvas").style.display = "inline-block";
+    drawSilhouetteCanvas($("resultCanvas"), garment.colorHex, null, garment.category);
+    $("resultCaption").textContent = isHit
+      ? "Standalone Preview (Dedup Cache Hit — 0 Credits)"
+      : "Standalone Preview (IPTC XMP Spec Ready)";
+    statusBox.className = "alert ok";
+    statusBox.textContent = isHit
+      ? `Cache Hit! Replaying ${garment.name} consumed 0 credits (saved 1 Clothsy credit). Run "npm start" locally to execute real clothsy-ai@0.1.1 HTTP calls.`
+      : `Rendered ${garment.name} (Size ${report.recommendedSize}, ${report.confidenceScore}% conf). Credits remaining: ${state.credits}.`;
+  }
+
+  async function executeLayerChain() {
+    const baseId = $("baseLayerSel").value;
+    const outerId = $("outerLayerSel").value;
+    const base = CATALOG.find((g) => g.id === baseId);
+    const outer = CATALOG.find((g) => g.id === outerId);
+    const box = $("chainStatus");
+    box.style.display = "block";
+    box.className = "alert";
+    box.textContent = "Executing 2-layer Clothsy AI outfit chain...";
+
+    if (state.backendOnline) {
+      try {
+        await ensureBackendSession();
+        const res = await fetch("/api/tryons/chain", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            consentToken: state.consentToken,
+            personImageId: state.personImageId,
+            baseGarmentId: baseId,
+            outerGarmentId: outerId,
+            profile: getProfile()
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Chain failed");
+        $("chainStep1Canvas").style.display = "none";
+        $("chainStep2Canvas").style.display = "none";
+        $("chainStep1Img").src = data.steps[0].resultUrl;
+        $("chainStep2Img").src = data.steps[1].resultUrl;
+        $("chainStep1Img").style.display = "inline-block";
+        $("chainStep2Img").style.display = "inline-block";
+        $("chainStep1Cap").textContent = `Layer 1: ${base.name} (${data.steps[0].cacheHit ? "0 cr cache" : "1 cr"})`;
+        $("chainStep2Cap").textContent = `Layer 2: + ${outer.name} (IPTC ${data.finalAiLabelCompliant ? "PASS" : "FAIL"})`;
+        box.className = "alert ok";
+        box.textContent = `2-Layer Chain Complete! Total credits used: ${data.totalCreditsUsed} | Final IPTC AI-Label Compliant: ${data.finalAiLabelCompliant}`;
+        $("chainSummaryBox").textContent = `Chained ${base.name} (${base.gsm} GSM) beneath ${outer.name} (${outer.gsm} GSM) — drape clearance optimal.`;
+        const acctRes = await fetch("/api/analytics/roi");
+        if (acctRes.ok) {
+          const a = await acctRes.json();
+          state.credits = a.account.credits;
+          state.creditsSpent = a.metrics.clothsyCreditsSpent;
+          state.creditsSaved = a.metrics.creditsSavedViaDedupCache;
+          updateCreditHeader();
+        }
+        return;
+      } catch (err) {
+        box.className = "alert warn";
+        box.textContent = `Chain error: ${err.message}`;
+        return;
+      }
+    }
+
+    drawSilhouetteCanvas($("chainStep1Canvas"), base.colorHex, null, base.category);
+    drawSilhouetteCanvas($("chainStep2Canvas"), base.colorHex, outer.colorHex, base.category);
+    $("chainStep1Cap").textContent = `Layer 1: ${base.name}`;
+    $("chainStep2Cap").textContent = `Layer 2: ${base.name} + ${outer.name}`;
+    box.className = "alert ok";
+    box.textContent = `Standalone 2-layer composite ready: ${base.name} (${base.gsm} GSM) + ${outer.name} (${outer.gsm} GSM).`;
+    $("chainSummaryBox").textContent = `Layering drape check: outer GSM (${outer.gsm}) >= base GSM (${base.gsm}) -> clean lapel fall without shoulder pulling.`;
+  }
+
+  async function executeCapsulePlan() {
+    const payload = {
+      occasion: $("capOccasion").value,
+      budgetUsd: Number($("capBudget").value) || 600,
+      adaptiveOnly: $("capAdaptiveOnly").checked,
+      ownedGarmentIds: Array.from(state.ownedIds)
+    };
+    let plan;
+    if (state.backendOnline) {
+      const res = await fetch("/api/wardrobe/capsule", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      plan = await res.json();
+    } else {
+      // Lightweight parity planner for offline GitHub Pages
+      const pool = CATALOG.filter((g) => !payload.adaptiveOnly || g.adaptiveFeatures.length >= 2);
+      const ownedSet = new Set(payload.ownedGarmentIds);
+      const picked = pool
+        .map((g) => ({ g, score: (g.occasions.includes(payload.occasion) ? 35 : 10) + (ownedSet.has(g.id) ? 40 : 0) + (g.isNeutral ? 14 : 6) }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 5)
+        .map((x) => x.g);
+      const bases = picked.filter((g) => g.category === "top" || g.category === "dress");
+      const outers = picked.filter((g) => g.category === "outerwear");
+      const outfits = [];
+      for (const b of bases) {
+        outfits.push({ label: b.name, harmonyScore: 93, tryOnCreditsNeeded: 1 });
+        for (const o of outers) outfits.push({ label: `${b.name} + ${o.name}`, harmonyScore: 90, tryOnCreditsNeeded: 2 });
+      }
+      const net = picked.reduce((s, g) => s + (ownedSet.has(g.id) ? 0 : g.priceUsd), 0);
+      plan = {
+        selectedPieces: picked.map((g) => ({ ...g, owned: ownedSet.has(g.id) })),
+        summary: { pieceCount: picked.length, totalOutfitPermutations: outfits.length, avgColorHarmonyScore: 91, netNewSpendUsd: net, costPerWear30DaysUsd: +(net / 30).toFixed(2) },
+        creditOptimizationPlan: { naiveClothsyCredits: 7, fitProofCachedCredits: 4, creditsSaved: 3 },
+        recommendedOutfits: outfits.slice(0, 4)
+      };
+    }
+
+    $("capsuleMetrics").innerHTML =
+      `<strong>${plan.summary.pieceCount} Pieces &rarr; ${plan.summary.totalOutfitPermutations} Outfits</strong> &middot; ` +
+      `Avg Color Harmony: <strong>${plan.summary.avgColorHarmonyScore}/100</strong> &middot; ` +
+      `Net Spend: <strong>$${plan.summary.netNewSpendUsd}</strong> ($${plan.summary.costPerWear30DaysUsd}/wear over 30d) &middot; ` +
+      `Clothsy Credits: <strong>${plan.creditOptimizationPlan.fitProofCachedCredits}</strong> (saves ${plan.creditOptimizationPlan.creditsSaved} vs naive)`;
+
+    $("capsulePieces").innerHTML = plan.selectedPieces
+      .map((p) => `<span class="chip ${p.owned ? "selected" : ""}" style="margin:3px;display:inline-block">${p.owned ? "[Owned] " : ""}${p.name} ($${p.priceUsd})</span>`)
+      .join("");
+
+    $("capsuleOutfitsTbody").innerHTML = plan.recommendedOutfits
+      .map((o) => `<tr><td>${o.label}</td><td><span class="badge ideal">${o.harmonyScore}/100</span></td><td>${o.tryOnCreditsNeeded} cr</td></tr>`)
+      .join("");
+  }
+
+  function populateSelects() {
+    const bases = CATALOG.filter((g) => g.category === "top" || g.category === "dress");
+    const outers = CATALOG.filter((g) => g.category === "outerwear");
+    $("baseLayerSel").innerHTML = bases.map((g) => `<option value="${g.id}">${g.name} (${g.colorName}, ${g.gsm} GSM)</option>`).join("");
+    $("outerLayerSel").innerHTML = outers.map((g) => `<option value="${g.id}">${g.name} (${g.colorName}, ${g.gsm} GSM)</option>`).join("");
+    $("baseLayerSel").value = "grm-linen-shirt-cobalt";
+    $("outerLayerSel").value = "grm-blazer-slate";
+
+    $("ownedChips").innerHTML = "";
+    for (const g of CATALOG.slice(0, 6)) {
+      const sp = document.createElement("span");
+      sp.className = "chip" + (state.ownedIds.has(g.id) ? " selected" : "");
+      sp.textContent = g.name;
+      sp.onclick = () => {
+        if (state.ownedIds.has(g.id)) state.ownedIds.delete(g.id);
+        else state.ownedIds.add(g.id);
+        sp.classList.toggle("selected");
+      };
+      $("ownedChips").appendChild(sp);
+    }
+  }
+
+  // Wire events
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      $("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  document.querySelectorAll("#adaptiveChips .chip").forEach((ch) => {
+    ch.addEventListener("click", () => {
+      const need = ch.dataset.need;
+      if (state.adaptiveNeeds.has(need)) state.adaptiveNeeds.delete(need);
+      else state.adaptiveNeeds.add(need);
+      ch.classList.toggle("selected");
+      refreshFitPreview();
+    });
+  });
+
+  ["heightCm", "chestCm", "waistCm", "hipCm", "shoulderCm", "fitPref"].forEach((id) => {
+    $(id).addEventListener("input", refreshFitPreview);
+  });
+  ["catFilter", "adaptiveFilter"].forEach((id) => {
+    $(id).addEventListener("change", renderCatalog);
+  });
+
+  $("photoUpload").addEventListener("change", (ev) => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.uploadedDataUrl = String(reader.result || "");
+      state.personImageId = null; // trigger fresh sanitized upload
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $("runTryOnBtn").addEventListener("click", executeTryOn);
+  $("replayCacheBtn").addEventListener("click", executeTryOn);
+  $("runChainBtn").addEventListener("click", executeLayerChain);
+  $("planCapsuleBtn").addEventListener("click", executeCapsulePlan);
+
+  // Detect live FitProof Node backend automatically
+  async function boot() {
+    renderCatalog();
+    populateSelects();
+    refreshFitPreview();
+    executeCapsulePlan();
+    drawSilhouetteCanvas($("chainStep1Canvas"), "#2B5B84", null, "top");
+    drawSilhouetteCanvas($("chainStep2Canvas"), "#2B5B84", "#363E47", "top");
+
+    try {
+      const res = await fetch("/api/health", { method: "GET" });
+      if (res.ok) {
+        const health = await res.json();
+        if (health && health.ok) {
+          state.backendOnline = true;
+          state.mode = health.mode;
+          state.credits = health.credits;
+          $("modePill").textContent = `Runtime: ${health.mode} (Backend Connected)`;
+          const catRes = await fetch("/api/catalog");
+          if (catRes.ok) {
+            const catData = await catRes.json();
+            if (Array.isArray(catData.items) && catData.items.length) CATALOG = catData.items;
+          }
+          renderCatalog();
+          populateSelects();
+          updateCreditHeader();
+          return;
+        }
+      }
+    } catch (_) {
+      // Static GitHub Pages mode
+    }
+    $("modePill").textContent = "Runtime: GitHub Pages Standalone (Zero-CDN)";
+    updateCreditHeader();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

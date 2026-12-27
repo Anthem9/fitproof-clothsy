@@ -1,0 +1,31 @@
+{
+  "name": "fitproof-clothsy",
+  "version": "1.0.0",
+  "description": "FitProof — Return-Proof Virtual Fitting Room, Inclusive Fit-Confidence Engine, Multi-Garment Capsule Stylist & Consent-Audited Commerce Backend powered by Clothsy AI",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "demo": "node src/cli-demo.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node scripts/run-verification.mjs"
+  },
+  "dependencies": {
+    "clothsy-ai": "^0.1.1"
+  },
+  "keywords": [
+    "clothsy-ai",
+    "virtual-try-on",
+    "fashion-tech",
+    "ecommerce",
+    "inclusive-sizing",
+    "adaptive-fashion",
+    "capsule-wardrobe",
+    "iptc-ai-label",
+    "hackthefashion"
+  ]
+}

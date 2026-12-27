@@ -1,0 +1,55 @@
+=== FitProof x Clothsy AI Verification Log ===
+Timestamp (UTC): 2026-12-27T09:17:01.336Z
+Node Runtime: v25.0.0
+
+--- 1. Automated Test Suite (npm test) ---
+
+> fitproof-clothsy@1.0.0 test
+> node --test test/*.test.mjs
+
+✔ official clothsy-ai SDK executes account, upload, async poll, sync run, idempotency & refund (75.119209ms)
+✔ catalog provides 12 inclusive XS-4XL garments with adaptive & category filtering (0.908292ms)
+✔ analyzeFit recommends accurate sizes across XS, M, and 4XL inclusive body profiles (0.550125ms)
+✔ analyzeFit scores adaptive compatibility and models bounded return-risk & CO2 reduction (0.127625ms)
+✔ analyzeFit respects bottom-only zones for trousers and jeans (0.387625ms)
+✔ capsule wardrobe planner maximizes harmony, honors owned pieces, and saves Clothsy credits (0.425792ms)
+✔ PNG encoder produces valid PNG signature and detects image/png (2.2525ms)
+✔ validateClothsyUploadImage rejects empty, non-image, and >4MB buffers (0.446625ms)
+✔ stripPrivacyMetadata removes synthetic GPS tEXt chunk from PNG (1.086292ms)
+✔ stripPrivacyMetadata strips APP1 EXIF & COM segments from JPEG while preserving SOI/SOS/EOI (0.145792ms)
+✔ renderLocalTryOnCompositePng embeds compliant Clothsy IPTC/XMP AI content label (4.905667ms)
+✔ verifyAiContentLabel flags unlabeled PNG and leaked shopper PII XMP as non-compliant (1.045208ms)
+✔ FitProof full-stack REST API, consent gate, EXIF strip, try-on, layering chain, cache & widget (89.782209ms)
+✔ FitProof API handles low-credit alerts, garment preview PNGs, bad garment IDs, and rejected consent cleanly (18.090833ms)
+✔ FitProof enforces zero-credit pre-flight circuit breaker before hitting upstream Clothsy (5.66475ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 203.262667
+
+--- 2. End-to-End CLI Demonstration (npm run demo) ---
+
+> fitproof-clothsy@1.0.0 demo
+> node src/cli-demo.mjs
+
+=== FitProof x Clothsy AI (clothsy-ai@0.1.1) End-to-End Demo ===
+Server: http://127.0.0.1:65138 | Mode: local-emulation
+
+[1] Pre-flight Account Check: 20 credits remaining (lowWarning=false)
+[2] Consent Receipt Issued: cns_91b43cc41bbe814d175da3b4 (sha256=21a0643edf111762...)
+[3] Privacy Sanitizer + Clothsy Upload: stripped 66 bytes (tEXt) -> imageId=img_HgzTTb71DUJM1Ijc4cYFfg
+[4] Single Try-On (Async Poll): id=3cee66d4-8771-47ef-ba52-f4270263bc13 | size=M (98% conf) | returnRisk: 31% -> 16.1% | creditsUsed=1
+    IPTC AI-Label Audit: compliant=true (DigitalSourceType=compositeWithTrainedAlgorithmicMedia, Creator=Clothsy AI)
+[5] Dedup Cache Replay: cacheHit=true | creditsUsed=0
+[6] 2-Layer Outfit Chain: totalCreditsUsed=1 (Step 1 cached=true, Step 2 new=true) | finalAiLabelCompliant=true
+[7] Adaptive Capsule Plan: 4 pieces -> 6 outfits | avgHarmony=95/100 | costPerWear30d=$19.93 | creditsSaved=4
+[8] ROI Telemetry: creditsRemaining=18, spent=2, savedViaCache=2 (50%), merchantSavings=$5.78, co2Saved=1.44kg
+
+--- 3. docs/index.html Zero-CDN & Self-Contained Audit ---
+docs/index.html bytes: 56973
+External runtime CDN URLs: 0 (PASS: zero external CDN dependencies)
+Inline script syntax check: PASS
